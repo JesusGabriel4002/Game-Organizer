@@ -1,4 +1,4 @@
-import { Check, Filter, Kanban, LayoutGrid, Plus, RefreshCw, Search, Table2, X } from "lucide-react";
+import { ArrowDownUp, Check, Filter, Kanban, LayoutGrid, List, Plus, RefreshCw, Search, Table2, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import { completionSortKey } from "@/lib/completion";
@@ -8,6 +8,7 @@ import { defaultLibrarySort } from "@/lib/library-sort";
 import { useCategories, useLibrary, useRefreshLibrary } from "@/lib/queries";
 import { usePalette, useUi, type ViewMode } from "@/lib/store";
 import type { GameStatus, LibraryEntry } from "@/lib/types";
+import { useIsNarrow } from "@/lib/use-media";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
@@ -23,6 +24,7 @@ import { Tag } from "@/components/game/tags";
 import { TableView } from "./table-view";
 import { BoardView } from "./board-view";
 import { GalleryView } from "./gallery-view";
+import { MobileList } from "./mobile-list";
 
 const VIEWS: { mode: ViewMode; label: string; icon: React.ReactNode }[] = [
   { mode: "table", label: "Tabela", icon: <Table2 /> },
@@ -64,6 +66,7 @@ export function LibraryPage() {
   const { viewMode, setViewMode } = useUi();
   const openPalette = usePalette((s) => s.setOpen);
   const refresh = useRefreshLibrary();
+  const narrow = useIsNarrow();
 
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState<string[]>([]);
@@ -103,52 +106,63 @@ export function LibraryPage() {
           <>
             <Button
               variant="subtle"
+              aria-label="Atualizar biblioteca"
+              className="max-md:min-w-11 max-md:px-2 max-md:[&_svg]:size-5"
               onClick={() => void refresh.run()}
               disabled={!!refresh.progress || library.length === 0}
               title="Busca de novo no IGDB a nota da crítica, o tempo para zerar e as categorias automáticas de todos os jogos"
             >
               <RefreshCw className={cn(refresh.progress && "animate-spin")} />
-              {refresh.progress ? `Atualizando ${refresh.progress.done}/${refresh.progress.total}` : "Atualizar biblioteca"}
+              {refresh.progress
+                ? `${narrow ? "" : "Atualizando "}${refresh.progress.done}/${refresh.progress.total}`
+                : !narrow && "Atualizar biblioteca"}
             </Button>
-            <Button variant="default" onClick={() => openPalette(true)}>
+            <Button variant="default" className="max-md:hidden" onClick={() => openPalette(true)}>
               <Plus /> Adicionar jogo
             </Button>
           </>
         }
       />
 
-      <div className="mb-3 flex flex-wrap items-center gap-1 border-b border-border pb-2">
+      <div className="mb-3 flex flex-wrap items-center gap-1 border-b border-border pb-2 max-md:gap-2 max-md:border-b-0">
+        <div className="contents max-md:flex max-md:w-full max-md:gap-1 max-md:rounded-xl max-md:bg-accent max-md:p-1">
         {VIEWS.map((v) => (
           <Button
             key={v.mode}
             size="sm"
             variant="subtle"
             onClick={() => setViewMode(v.mode)}
-            className={cn(viewMode === v.mode && "bg-accent-strong text-foreground")}
+            className={cn("max-md:flex-1", viewMode === v.mode && "bg-accent-strong text-foreground")}
           >
-            {v.icon}
-            {v.label}
+            {narrow && v.mode === "table" ? <List /> : v.icon}
+            {narrow && v.mode === "table" ? "Lista" : v.label}
           </Button>
         ))}
+        </div>
 
-        <div className="flex flex-wrap items-center gap-1 sm:ml-auto">
-          <div className="relative">
-            <Search className="pointer-events-none absolute left-2 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+        <div className="flex items-center gap-1 max-md:w-full max-md:gap-2 md:ml-auto">
+          <div className="relative max-md:min-w-0 max-md:flex-1">
+            <Search className="pointer-events-none absolute left-2 top-1/2 size-3.5 max-md:left-3 max-md:size-4 -translate-y-1/2 text-muted-foreground" />
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Buscar..."
-              className="h-7 w-36 rounded-md sm:w-44 bg-transparent pl-7 pr-2 text-sm outline-none placeholder:text-muted-foreground hover:bg-accent focus:bg-accent"
+              className="h-7 w-44 rounded-md bg-transparent pl-7 pr-2 text-sm max-md:h-11 max-md:w-full max-md:bg-accent max-md:pl-9 outline-none placeholder:text-muted-foreground hover:bg-accent focus:bg-accent"
             />
           </div>
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button size="sm" variant="subtle" className={cn(hasFilters && "text-primary")}>
-                <Filter /> Filtrar
+              <Button
+                size="sm"
+                variant="subtle"
+                aria-label="Filtrar"
+                className={cn("max-md:size-11 max-md:bg-accent max-md:p-0", hasFilters && "text-primary")}
+              >
+                <Filter /> <span className="max-md:hidden">Filtrar</span>
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="max-h-96 overflow-auto">
+            <DropdownMenuContent align="end" className="max-h-[min(24rem,var(--radix-dropdown-menu-content-available-height))] overflow-auto">
               <DropdownMenuLabel>Categorias</DropdownMenuLabel>
               {categories.length === 0 && <p className="px-2 py-1 text-sm text-muted-foreground">Nenhuma categoria</p>}
               {categories.map((c) => (
@@ -174,14 +188,15 @@ export function LibraryPage() {
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button size="sm" variant="subtle">
-                Ordenar: {sortLabel(sort, viewMode)}
+              <Button size="sm" variant="subtle" aria-label="Ordenar" className="max-md:size-11 max-md:bg-accent max-md:p-0">
+                <ArrowDownUp className="md:hidden" />
+                <span className="max-md:hidden">Ordenar: {sortLabel(sort, viewMode)}</span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               {(Object.keys(SORTS) as SortKey[]).map((k) => (
                 <DropdownMenuItem key={k} onSelect={() => setSort(k)}>
-                  {SORTS[k].label}
+                  {k === "default" ? sortLabel(k, viewMode) : SORTS[k].label}
                   {sort === k && <Check className="ml-auto" />}
                 </DropdownMenuItem>
               ))}
@@ -210,7 +225,7 @@ export function LibraryPage() {
             </button>
           )}
           <button
-            className="text-xs text-muted-foreground hover:text-foreground"
+            className="text-xs text-muted-foreground hover:text-foreground max-md:py-2 max-md:text-sm"
             onClick={() => {
               setSearch("");
               setCategoryFilter([]);
@@ -226,10 +241,18 @@ export function LibraryPage() {
         <EmptyState title="Não foi possível abrir o banco de dados">{String(error)}</EmptyState>
       ) : isLoading ? null : library.length === 0 ? (
         <EmptyState title="Sua biblioteca está vazia">
-          Aperte <kbd className="rounded border border-border px-1">Ctrl K</kbd> para buscar e adicionar seu primeiro jogo.
+          {narrow ? (
+            "Toque no + para buscar e adicionar seu primeiro jogo."
+          ) : (
+            <>
+              Aperte <kbd className="rounded border border-border px-1">Ctrl K</kbd> para buscar e adicionar seu primeiro jogo.
+            </>
+          )}
         </EmptyState>
       ) : entries.length === 0 && viewMode !== "board" ? (
         <EmptyState title="Nenhum jogo encontrado">Ajuste os filtros ou adicione um jogo novo.</EmptyState>
+      ) : viewMode === "table" && narrow ? (
+        <MobileList entries={entries} platforms={platforms} />
       ) : viewMode === "table" ? (
         <TableView entries={entries} platforms={platforms} completedOnly={status === "completed"} />
       ) : viewMode === "board" ? (

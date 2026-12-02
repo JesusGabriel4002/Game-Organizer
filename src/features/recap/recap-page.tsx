@@ -14,8 +14,8 @@ const fmt = (n: number) => n.toLocaleString("pt-BR", { maximumFractionDigits: 0 
 
 function Big({ value, label, sub }: { value: React.ReactNode; label: string; sub?: React.ReactNode }) {
   return (
-    <div className="rounded-xl border border-border p-5">
-      <div className="text-4xl font-bold tabular-nums tracking-tight">{value}</div>
+    <div className="rounded-xl border border-border p-4 md:p-5">
+      <div className="text-3xl md:text-4xl font-bold tabular-nums tracking-tight">{value}</div>
       <div className="mt-1 text-sm font-medium">{label}</div>
       {sub && <div className="mt-0.5 text-xs text-muted-foreground">{sub}</div>}
     </div>
@@ -85,7 +85,7 @@ export function RecapPage() {
         </EmptyState>
       ) : (
         <div className="space-y-6">
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             <Big value={recap.completed.length} label={recap.completed.length === 1 ? "jogo zerado" : "jogos zerados"} sub={comparison} />
             <Big
               value={recap.sessionMinutes ? fmt(recap.sessionMinutes / 60) : fmt(recap.estimatedHours)}

@@ -1,6 +1,6 @@
 import * as React from "react";
 import * as DropdownPrimitive from "@radix-ui/react-dropdown-menu";
-import { cn } from "@/lib/utils";
+import { cn, popupPadding } from "@/lib/utils";
 
 export const DropdownMenu = DropdownPrimitive.Root;
 export const DropdownMenuTrigger = DropdownPrimitive.Trigger;
@@ -14,8 +14,9 @@ export function DropdownMenuContent({
     <DropdownPrimitive.Portal>
       <DropdownPrimitive.Content
         sideOffset={sideOffset}
+        collisionPadding={popupPadding()}
         className={cn(
-          "z-50 min-w-[180px] rounded-md border border-border bg-popover p-1 shadow-lg",
+          "z-50 max-h-[var(--radix-dropdown-menu-content-available-height)] min-w-[180px] overflow-y-auto rounded-md border border-border bg-popover p-1 shadow-lg",
           className,
         )}
         {...props}
@@ -28,7 +29,7 @@ export function DropdownMenuItem({ className, ...props }: React.ComponentProps<t
   return (
     <DropdownPrimitive.Item
       className={cn(
-        "flex cursor-pointer select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none data-[highlighted]:bg-accent [&_svg]:size-4 [&_svg]:text-muted-foreground",
+        "flex cursor-pointer select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none max-md:min-h-11 max-md:px-3 data-[highlighted]:bg-accent [&_svg]:size-4 [&_svg]:text-muted-foreground",
         className,
       )}
       {...props}
@@ -41,5 +42,5 @@ export function DropdownMenuSeparator({ className, ...props }: React.ComponentPr
 }
 
 export function DropdownMenuLabel({ className, ...props }: React.ComponentProps<typeof DropdownPrimitive.Label>) {
-  return <DropdownPrimitive.Label className={cn("px-2 py-1 text-xs text-muted-foreground", className)} {...props} />;
+  return <DropdownPrimitive.Label className={cn("px-2 py-1 text-xs max-md:px-3 max-md:pt-2 text-muted-foreground", className)} {...props} />;
 }

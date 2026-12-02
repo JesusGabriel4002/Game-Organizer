@@ -49,14 +49,14 @@ function Item({
       end={end}
       className={({ isActive }) =>
         cn(
-          "group flex h-7 items-center gap-2 rounded-md px-2 text-sm text-muted-foreground hover:bg-accent [&_svg]:size-4 [&_svg]:shrink-0",
+          "group flex h-7 items-center gap-2 rounded-md px-2 text-sm text-muted-foreground hover:bg-accent [&_svg]:size-4 [&_svg]:shrink-0 max-md:h-11 max-md:gap-3 max-md:px-3 max-md:text-base max-md:[&_svg]:size-5",
           isActive && "bg-accent-strong font-medium text-foreground",
         )
       }
     >
       {icon}
       <span className="truncate">{label}</span>
-      {count !== undefined && count > 0 && <span className="ml-auto text-xs text-muted-foreground">{count}</span>}
+      {count !== undefined && count > 0 && <span className="ml-auto text-xs text-muted-foreground max-md:text-sm">{count}</span>}
     </NavLink>
   );
 }
@@ -64,7 +64,7 @@ function Item({
 const SIDEBAR_CATEGORY_LIMIT = 5;
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
-  return <div className="mb-1 mt-4 px-2 text-xs font-medium text-muted-foreground">{children}</div>;
+  return <div className="mb-1 mt-4 px-2 text-xs font-medium text-muted-foreground max-md:px-3 max-md:text-sm">{children}</div>;
 }
 
 /** `onClose` turns it into the phone drawer: always expanded, with a close button instead of "collapse". */
@@ -101,23 +101,23 @@ export function Sidebar({ onClose }: { onClose?: () => void } = {}) {
   }
 
   return (
-    <aside className={cn("flex shrink-0 flex-col border-r border-border bg-sidebar", onClose ? "h-full w-72" : "w-60")}>
-      <div className="flex h-12 items-center gap-2 px-3">
-        <img src="/icon.svg" alt="" className="size-5 rounded" />
-        <span className="flex-1 truncate text-sm font-semibold">Game Organizer</span>
+    <aside className={cn("flex shrink-0 flex-col border-r border-border bg-sidebar", onClose ? "h-full w-[82vw] max-w-80 pb-[var(--safe-bottom)] pt-[var(--safe-top)]" : "w-60")}>
+      <div className="flex h-12 items-center gap-2 px-3 max-md:h-15 max-md:pr-2">
+        <img src="/icon.svg" alt="" className="size-5 rounded max-md:size-7" />
+        <span className="flex-1 truncate text-sm font-semibold max-md:text-lg">Game Organizer</span>
         <button
           onClick={onClose ?? toggleSidebar}
-          className="rounded-md p-1 text-muted-foreground hover:bg-accent"
+          className="rounded-md p-1 text-muted-foreground hover:bg-accent max-md:p-2.5"
           title={onClose ? "Fechar menu" : "Recolher"}
         >
-          {onClose ? <X className="size-4" /> : <ChevronsLeft className="size-4" />}
+          {onClose ? <X className="size-6" /> : <ChevronsLeft className="size-4" />}
         </button>
       </div>
 
       <nav className="flex-1 overflow-y-auto px-2 pb-3">
         <button
           onClick={() => setPaletteOpen(true)}
-          className="flex h-7 w-full items-center gap-2 rounded-md px-2 text-sm text-muted-foreground hover:bg-accent"
+          className="flex h-7 w-full items-center gap-2 rounded-md px-2 text-sm text-muted-foreground hover:bg-accent max-md:hidden"
         >
           <Search className="size-4" />
           Buscar e adicionar
@@ -138,9 +138,9 @@ export function Sidebar({ onClose }: { onClose?: () => void } = {}) {
         <Item to="/stats" icon={<BarChart3 />} label="Estatísticas" />
         <Item to="/recap" icon={<Sparkles />} label="Retrospectiva" />
 
-        <div className="group/cat mb-1 mt-4 flex items-center px-2">
-          <span className="flex-1 text-xs font-medium text-muted-foreground">Categorias</span>
-          <NavLink to="/categories" className="rounded p-0.5 text-muted-foreground opacity-0 hover:bg-accent group-hover/cat:opacity-100" title="Gerenciar categorias">
+        <div className="group/cat mb-1 mt-4 flex items-center px-2 max-md:px-3">
+          <span className="flex-1 text-xs font-medium text-muted-foreground max-md:text-sm">Categorias</span>
+          <NavLink to="/categories" className="rounded p-0.5 text-muted-foreground opacity-0 hover:bg-accent group-hover/cat:opacity-100 max-md:hidden" title="Gerenciar categorias">
             <Plus className="size-3.5" />
           </NavLink>
         </div>
@@ -156,7 +156,7 @@ export function Sidebar({ onClose }: { onClose?: () => void } = {}) {
         {rankedCategories.length > SIDEBAR_CATEGORY_LIMIT && (
           <button
             onClick={() => setShowAllCategories((v) => !v)}
-            className="flex h-7 w-full items-center gap-2 rounded-md px-2 text-sm text-muted-foreground hover:bg-accent [&_svg]:size-4"
+            className="flex h-7 w-full items-center gap-2 rounded-md px-2 text-sm text-muted-foreground hover:bg-accent [&_svg]:size-4 max-md:h-11 max-md:gap-3 max-md:px-3 max-md:text-base max-md:[&_svg]:size-5"
           >
             {showAllCategories ? <ChevronUp /> : <ChevronDown />}
             {showAllCategories ? "Mostrar menos" : `Mostrar mais (${rankedCategories.length - SIDEBAR_CATEGORY_LIMIT})`}
@@ -170,7 +170,7 @@ export function Sidebar({ onClose }: { onClose?: () => void } = {}) {
         <Item to="/settings" icon={<Settings />} label="Configurações" />
         <button
           onClick={() => setTheme(isDark ? "light" : "dark")}
-          className="flex h-7 w-full items-center gap-2 rounded-md px-2 text-sm text-muted-foreground hover:bg-accent"
+          className="flex h-7 w-full items-center gap-2 rounded-md px-2 text-sm text-muted-foreground hover:bg-accent max-md:h-11 max-md:gap-3 max-md:px-3 max-md:text-base max-md:[&_svg]:size-5"
           title={`Tema atual: ${theme}`}
         >
           {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}

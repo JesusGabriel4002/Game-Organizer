@@ -56,7 +56,7 @@ function GoalCard({ goal, progress, onEdit }: { goal: Goal; progress: GoalProgre
         </div>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button size="icon" variant="subtle" className="opacity-0 group-hover:opacity-100 data-[state=open]:opacity-100">
+            <Button size="icon" variant="subtle" className="opacity-0 group-hover:opacity-100 data-[state=open]:opacity-100 max-md:-mr-2 max-md:-mt-2 max-md:opacity-100">
               <MoreHorizontal />
             </Button>
           </DropdownMenuTrigger>
@@ -172,14 +172,15 @@ function RemindersToggle() {
     <Button
       variant="subtle"
       onClick={toggle}
+      aria-label={enabled ? "Lembretes ligados" : "Lembretes desligados"}
       title={
         enabled
-          ? "Uma notificação do Windows por dia, ao abrir o app, quando uma meta estiver atrasada ou perto do prazo. Clique para desligar."
+          ? "Uma notificação por dia, ao abrir o app, quando uma meta estiver atrasada ou perto do prazo. Clique para desligar."
           : "Lembretes desligados. Clique para ligar."
       }
     >
       {enabled ? <Bell /> : <BellOff />}
-      {enabled ? "Lembretes ligados" : "Lembretes desligados"}
+      <span className="max-md:hidden">{enabled ? "Lembretes ligados" : "Lembretes desligados"}</span>
     </Button>
   );
 }

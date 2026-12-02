@@ -68,23 +68,23 @@ export function PlaySessions({ entry }: { entry: LibraryEntry }) {
         )}
       </div>
 
-      <form onSubmit={submit} className="flex flex-wrap items-center gap-2">
+      <form onSubmit={submit} className="flex flex-wrap items-center gap-2 max-md:grid max-md:grid-cols-2">
         <Input
           type="date"
           value={playedOn}
           onChange={(e) => setPlayedOn(e.target.value)}
-          className="w-36 [color-scheme:light] dark:[color-scheme:dark]"
+          className="w-36 max-md:w-full [color-scheme:light] dark:[color-scheme:dark]"
           aria-label="Data"
         />
         <Input
           value={duration}
           onChange={(e) => setDuration(e.target.value)}
           placeholder="Duração (1:30)"
-          className="w-32"
+          className="w-32 max-md:w-full"
           aria-label="Duração"
         />
-        <Input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Anotação (opcional)" className="min-w-40 flex-1" />
-        <Button type="submit" variant="outline" disabled={addSession.isPending}>
+        <Input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Anotação (opcional)" className="min-w-40 flex-1 max-md:col-span-2" />
+        <Button type="submit" variant="outline" className="max-md:col-span-2" disabled={addSession.isPending}>
           <Plus /> Registrar
         </Button>
       </form>
@@ -93,16 +93,16 @@ export function PlaySessions({ entry }: { entry: LibraryEntry }) {
       {sessions.length > 0 && (
         <ul className="mt-3 divide-y divide-border rounded-md border border-border">
           {sessions.map((s) => (
-            <li key={s.id} className="group flex items-center gap-3 px-3 py-1.5 text-sm">
-              <span className="w-28 shrink-0 text-muted-foreground">
+            <li key={s.id} className="group flex items-center gap-3 px-3 py-1.5 text-sm max-md:flex-wrap max-md:gap-x-2 max-md:gap-y-0">
+              <span className="w-28 shrink-0 max-md:w-auto text-muted-foreground">
                 {format(parseISO(s.playedOn), "d 'de' MMM yyyy", { locale: ptBR })}
               </span>
-              <span className="w-20 shrink-0 tabular-nums">{formatMinutes(s.minutes)}</span>
-              <span className="min-w-0 flex-1 truncate text-muted-foreground">{s.note}</span>
+              <span className="w-20 shrink-0 tabular-nums max-md:flex-1">{formatMinutes(s.minutes)}</span>
+              <span className="min-w-0 flex-1 truncate text-muted-foreground max-md:order-last max-md:basis-full max-md:whitespace-normal">{s.note}</span>
               <button
                 onClick={() => deleteSession.mutate(s)}
                 title="Apagar sessão (desconta das horas)"
-                className="rounded p-1 text-muted-foreground opacity-0 hover:bg-accent hover:text-destructive group-hover:opacity-100"
+                className="rounded p-1 text-muted-foreground opacity-0 hover:bg-accent hover:text-destructive group-hover:opacity-100 max-md:p-2.5 max-md:opacity-100"
               >
                 <Trash2 className="size-3.5" />
               </button>

@@ -15,9 +15,9 @@ const buttonVariants = cva(
         destructive: "text-destructive hover:bg-destructive/10",
       },
       size: {
-        default: "h-8 px-3",
-        sm: "h-7 px-2 text-[13px]",
-        icon: "h-7 w-7",
+        default: "h-8 px-3 max-md:h-11 max-md:px-4",
+        sm: "h-7 px-2 text-[13px] max-md:h-10 max-md:px-3 max-md:text-sm",
+        icon: "h-7 w-7 max-md:size-10",
       },
     },
     defaultVariants: { variant: "ghost", size: "default" },

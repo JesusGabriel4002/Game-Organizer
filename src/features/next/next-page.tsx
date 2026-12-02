@@ -60,15 +60,15 @@ export function NextPage() {
         description="Sugestões da sua lista “Pra zerar”, considerando prazos, metas, nota da crítica e duração."
       />
 
-      <div className="mb-5 flex flex-wrap items-center gap-2">
-        <Select value={filters.budget} onChange={(e) => set({ budget: e.target.value as TimeBudget })} className="w-48">
+      <div className="mb-5 flex flex-wrap items-center gap-2 max-md:grid max-md:grid-cols-2">
+        <Select value={filters.budget} onChange={(e) => set({ budget: e.target.value as TimeBudget })} className="w-48 max-md:w-full">
           {(Object.keys(TIME_BUDGETS) as TimeBudget[]).map((b) => (
             <option key={b} value={b}>
               {TIME_BUDGETS[b].label}
             </option>
           ))}
         </Select>
-        <Select value={filters.categoryId ?? ""} onChange={(e) => set({ categoryId: e.target.value || null })} className="w-48">
+        <Select value={filters.categoryId ?? ""} onChange={(e) => set({ categoryId: e.target.value || null })} className="w-48 max-md:w-full">
           <option value="">Todas as categorias</option>
           {categories.map((c) => (
             <option key={c.id} value={c.id}>
@@ -77,7 +77,7 @@ export function NextPage() {
           ))}
         </Select>
         {platforms.length > 0 && (
-          <Select value={filters.platform ?? ""} onChange={(e) => set({ platform: e.target.value || null })} className="w-44">
+          <Select value={filters.platform ?? ""} onChange={(e) => set({ platform: e.target.value || null })} className="w-44 max-md:w-full">
             <option value="">Todas as plataformas</option>
             {platforms.map((p) => (
               <option key={p} value={p}>
@@ -86,12 +86,12 @@ export function NextPage() {
             ))}
           </Select>
         )}
-        <label className="flex items-center gap-1.5 px-1 text-sm text-muted-foreground">
+        <label className="flex items-center gap-1.5 px-1 text-sm text-muted-foreground max-md:col-span-2 max-md:min-h-9 max-md:gap-2.5">
           <input
             type="checkbox"
             checked={filters.includePlaying}
             onChange={(e) => set({ includePlaying: e.target.checked })}
-            className="accent-[var(--primary)]"
+            className="accent-[var(--primary)] max-md:size-5"
           />
           Incluir os que estou jogando
         </label>
@@ -105,8 +105,8 @@ export function NextPage() {
         </EmptyState>
       ) : (
         <>
-          <div className="flex flex-col gap-6 rounded-xl border border-border p-5 sm:flex-row">
-            <Link to={`/game/${top.entry.id}`} className="relative shrink-0 self-start">
+          <div className="flex flex-col gap-6 rounded-xl border border-border p-4 sm:flex-row sm:p-5">
+            <Link to={`/game/${top.entry.id}`} className="relative shrink-0 self-center sm:self-start">
               <Cover url={top.entry.coverUrl} name={top.entry.name} className="h-64 w-48 rounded-lg border border-border shadow-lg" />
               <ScoreBadge entry={top.entry} />
             </Link>
@@ -127,7 +127,7 @@ export function NextPage() {
               <CategoryTags ids={top.entry.categoryIds} categories={categories} max={4} fit />
               <Reasons reasons={top.reasons} />
               {top.entry.summary && <p className="line-clamp-3 text-sm text-muted-foreground">{top.entry.summary}</p>}
-              <div className="mt-auto flex flex-wrap gap-2 pt-2">
+              <div className="mt-auto flex flex-wrap gap-2 pt-2 max-md:[&>button]:flex-1">
                 <Button variant="default" onClick={() => start(top)}>
                   <Play /> {top.entry.status === "playing" ? "Continuar" : "Começar a jogar"}
                 </Button>

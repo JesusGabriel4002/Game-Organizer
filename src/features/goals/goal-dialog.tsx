@@ -113,7 +113,7 @@ export function GoalDialog({ open, onOpenChange, goal }: { open: boolean; onOpen
       <DialogContent className="max-w-xl">
         <DialogTitle>{goal ? "Editar meta" : "Nova meta"}</DialogTitle>
         <form onSubmit={submit} className="mt-4 space-y-4">
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid gap-2 md:grid-cols-3">
             {TYPES.map((t) => (
               <button
                 type="button"

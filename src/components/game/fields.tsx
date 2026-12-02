@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
 export const fieldClass =
-  "h-7 w-full rounded-sm bg-transparent px-1 text-sm outline-none placeholder:text-muted-foreground hover:bg-accent focus:bg-accent focus:ring-1 focus:ring-ring";
+  "h-7 w-full max-md:h-10 rounded-sm bg-transparent px-1 text-sm outline-none placeholder:text-muted-foreground hover:bg-accent focus:bg-accent focus:ring-1 focus:ring-ring";
 
 /** Text input that only commits on blur or Enter, like a Notion property cell. */
 export function TextField({
@@ -111,19 +111,19 @@ export function RatingField({ value, onCommit }: { value: number | null; onCommi
         <button
           key={i}
           type="button"
-          className="cursor-pointer p-0"
+          className="cursor-pointer p-0 max-md:p-0.5"
           onMouseEnter={() => setHover(i)}
           onClick={() => onCommit(value === i ? null : i)}
           aria-label={`${i} de 5`}
         >
           <Star
-            className={cn("size-4", shown >= i ? "text-[#dfab01]" : "text-accent-strong")}
+            className={cn("size-4 max-md:size-6", shown >= i ? "text-[#dfab01]" : "text-accent-strong")}
             fill="currentColor"
             strokeWidth={0}
           />
         </button>
       ))}
-      {value !== null && <span className="ml-1.5 text-xs text-muted-foreground">{value}/5</span>}
+      {value !== null && <span className="ml-1.5 text-xs text-muted-foreground max-md:hidden">{value}/5</span>}
     </div>
   );
 }

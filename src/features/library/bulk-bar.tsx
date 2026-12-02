@@ -57,11 +57,11 @@ export function BulkBar({
   };
 
   return (
-    <div className="sticky top-2 z-30 mb-2 flex flex-wrap items-center gap-1 rounded-lg border border-border bg-popover px-2 py-1.5 shadow-lg">
-      <span className="px-1 text-sm font-medium">
+    <div className="sticky top-2 z-30 mb-2 flex flex-wrap items-center gap-1 max-md:flex-nowrap max-md:overflow-x-auto rounded-lg border border-border bg-popover px-2 py-1.5 shadow-lg">
+      <span className="shrink-0 px-1 text-sm font-medium">
         {selected.length === 1 ? "1 selecionado" : `${selected.length} selecionados`}
       </span>
-      <span className="mx-1 h-4 w-px bg-border" />
+      <span className="mx-1 h-4 w-px shrink-0 bg-border" />
 
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
@@ -124,7 +124,7 @@ export function BulkBar({
               list="bulk-platforms"
               onChange={(e) => setPlatform(e.target.value)}
               placeholder="Vazio limpa o campo"
-              className="h-7"
+              className="h-7 max-md:h-10"
             />
             <Button size="sm" variant="default" type="submit">
               Aplicar
@@ -142,7 +142,7 @@ export function BulkBar({
         <Trash2 /> Remover
       </Button>
 
-      <Button size="icon" variant="subtle" className="ml-auto" onClick={onClear} title="Limpar seleção">
+      <Button size="icon" variant="subtle" className="ml-auto shrink-0" onClick={onClear} title="Limpar seleção">
         <X />
       </Button>
     </div>

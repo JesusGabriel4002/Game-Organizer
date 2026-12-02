@@ -5,12 +5,12 @@ import { cn } from "@/lib/utils";
 export function Toaster() {
   const { items, dismiss } = useToasts();
   return (
-    <div className="pointer-events-none fixed bottom-4 right-4 z-[60] flex flex-col gap-2">
+    <div className="pointer-events-none fixed bottom-4 right-4 z-[60] flex flex-col gap-2 max-md:inset-x-3 max-md:bottom-[calc(4.5rem+var(--safe-bottom))]">
       {items.map((t) => (
         <div
           key={t.id}
           className={cn(
-            "pointer-events-auto flex max-w-sm items-start gap-2 rounded-md border border-border bg-popover px-3 py-2 text-sm shadow-lg",
+            "pointer-events-auto flex max-w-sm items-start gap-2 max-md:max-w-none max-md:py-3 rounded-md border border-border bg-popover px-3 py-2 text-sm shadow-lg",
             t.tone === "error" && "border-destructive/40 text-destructive",
           )}
         >

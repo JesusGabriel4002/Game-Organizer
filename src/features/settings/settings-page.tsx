@@ -85,7 +85,7 @@ function BackupSection() {
       title="Backup"
       description="Exporta jogos, categorias e metas para um arquivo JSON. As chaves do IGDB nunca são incluídas. Ao importar, os registros são mesclados e a versão mais recente de cada um é mantida."
     >
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <Button variant="outline" onClick={doExport}>
           <Download /> Exportar backup
         </Button>
@@ -93,7 +93,7 @@ function BackupSection() {
           <Upload /> Importar backup
         </Button>
         {lastBackup.data && (
-          <span className="ml-2 text-sm text-muted-foreground">
+          <span className="text-sm md:ml-2 text-muted-foreground">
             Último backup: {new Date(lastBackup.data).toLocaleString("pt-BR")}
           </span>
         )}
@@ -162,9 +162,9 @@ export function SettingsPage() {
       <BackupSection />
 
       <Section title="Dados locais" description="Seu banco SQLite e as chaves ficam nesta pasta (fora do repositório):">
-        <code className="block rounded-md bg-accent px-3 py-2 text-xs">{dataDir.data ?? "..."}</code>
+        <code className="block break-all rounded-md bg-accent px-3 py-2 text-xs">{dataDir.data ?? "..."}</code>
         <p className="mt-3 text-sm text-muted-foreground">
-          As capas ficam salvas no computador para aparecerem mesmo sem internet.
+          As capas ficam salvas no aparelho para aparecerem mesmo sem internet.
         </p>
         <div className="mt-2">
           <CoverCacheButton />

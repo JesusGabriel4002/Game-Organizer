@@ -12,6 +12,8 @@ import { useCloudSync } from "@/lib/use-cloud-sync";
 import { useUi, usePalette } from "@/lib/store";
 import { toast } from "@/lib/toast";
 import { errorMessage, isMobile } from "@/lib/utils";
+import { useScrollRestore } from "@/lib/use-scroll-restore";
+import { BottomNav } from "./bottom-nav";
 import { Sidebar } from "./sidebar";
 import { Toaster } from "./toaster";
 import { CommandPalette } from "@/features/search/command-palette";
@@ -91,24 +93,29 @@ export function AppLayout() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const location = useLocation();
   const setPaletteOpen = usePalette((s) => s.setOpen);
+  const mainRef = useScrollRestore<HTMLElement>();
   useEffect(() => setDrawerOpen(false), [location.pathname, narrow]);
 
   if (narrow) {
     return (
       <div className="flex h-full flex-col overflow-hidden">
-        <header className="flex h-12 shrink-0 items-center gap-2 border-b border-border bg-sidebar px-2 pt-[env(safe-area-inset-top)]">
-          <button onClick={() => setDrawerOpen(true)} className="rounded-md p-2 text-muted-foreground hover:bg-accent" aria-label="Abrir menu">
-            <Menu className="size-5" />
+        {/* The bar's own height must not include the status bar, or its content gets squeezed under it. */}
+        <header className="shrink-0 border-b border-border bg-sidebar px-2 pt-[var(--safe-top)]">
+          <div className="flex h-15 items-center gap-2">
+          <button onClick={() => setDrawerOpen(true)} className="flex size-11 items-center justify-center rounded-lg active:bg-accent" aria-label="Abrir menu">
+            <Menu className="size-6" />
           </button>
-          <img src="/icon.svg" alt="" className="size-5 rounded" />
-          <span className="flex-1 truncate text-sm font-semibold">Game Organizer</span>
-          <button onClick={() => setPaletteOpen(true)} className="rounded-md p-2 text-muted-foreground hover:bg-accent" aria-label="Buscar e adicionar">
-            <Search className="size-5" />
+          <img src="/icon.svg" alt="" className="size-7 rounded-md" />
+          <span className="flex-1 truncate text-lg font-semibold">Game Organizer</span>
+          <button onClick={() => setPaletteOpen(true)} className="flex size-11 items-center justify-center rounded-lg active:bg-accent" aria-label="Buscar e adicionar">
+            <Search className="size-6" />
           </button>
+          </div>
         </header>
-        <main className="min-w-0 flex-1 overflow-auto pb-[env(safe-area-inset-bottom)]">
+        <main ref={mainRef} className="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
           <Outlet />
         </main>
+        <BottomNav />
         {drawerOpen && (
           <div className="fixed inset-0 z-40 flex">
             <Sidebar onClose={() => setDrawerOpen(false)} />
@@ -124,7 +131,7 @@ export function AppLayout() {
   return (
     <div className="flex h-full overflow-hidden border-t border-border">
       <Sidebar />
-      <main className="min-w-0 flex-1 overflow-auto">
+      <main ref={mainRef} className="min-w-0 flex-1 overflow-auto">
         <Outlet />
       </main>
       <CommandPalette />

@@ -174,7 +174,7 @@ export function CsvImportButton() {
                 Os jogos são buscados um por vez, cerca de 2 por segundo, para respeitar o limite do IGDB. Jogos que já estão na
                 biblioteca são pulados.
               </p>
-              <div className="mt-4 flex justify-between gap-2">
+              <div className="mt-4 flex flex-wrap justify-between gap-2 max-md:[&>button]:flex-1">
                 <Button variant="ghost" onClick={downloadTemplate}>
                   <FileDown /> Baixar modelo
                 </Button>

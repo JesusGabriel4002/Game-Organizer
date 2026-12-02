@@ -19,6 +19,14 @@
   --destructive: #e03e3e;
   --ring: rgba(35, 131, 226, 0.5);
   --radius: 6px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Android draws the app behind the system bars, and older WebViews report no insets for them. */
+.android {
+  --safe-top: max(env(safe-area-inset-top, 0px), 28px);
+  --safe-bottom: max(env(safe-area-inset-bottom, 0px), 16px);
 }
 
 .dark {
@@ -70,6 +78,16 @@
     @apply bg-background text-foreground font-sans antialiased;
     font-size: 14px;
   }
+  @media (max-width: 767px) {
+    body {
+      font-size: 15px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html ::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+    }
+  }
   ::selection {
     background: rgba(35, 131, 226, 0.28);
   }
@@ -81,6 +99,16 @@
     background: var(--accent-strong);
     border-radius: 10px;
     border: 2px solid var(--background);
+  }
+}
+
+/* Below 16px, phones zoom in when a field gets focus. */
+@media (max-width: 767px) {
+  input:not(.text-2xl),
+  select,
+  textarea,
+  .tiptap {
+    font-size: 16px;
   }
 }
 

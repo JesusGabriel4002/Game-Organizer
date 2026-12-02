@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useCategories, useLibrary } from "@/lib/queries";
+import { useIsNarrow } from "@/lib/use-media";
 import { Select } from "@/components/ui/input";
 import { EmptyState, PageContainer, PageHeader } from "@/components/layout/page";
 import { Cover } from "@/components/game/cover";
@@ -36,7 +37,7 @@ function ChartBox({ title, children }: { title: string; children: React.ReactNod
   return (
     <div className="rounded-lg border border-border p-4">
       <h3 className="mb-3 text-sm font-medium">{title}</h3>
-      <div className="h-64">{children}</div>
+      <div className="h-64 max-md:h-72">{children}</div>
     </div>
   );
 }
@@ -49,6 +50,7 @@ const tooltipStyle = {
 };
 
 export function StatsPage() {
+  const narrow = useIsNarrow();
   const { data: library = [] } = useLibrary();
   const { data: categories = [] } = useCategories();
   const currentYear = new Date().getFullYear();
@@ -129,12 +131,13 @@ export function StatsPage() {
               {stats.byCategory.length ? (
                 <ResponsiveContainer>
                   <PieChart>
-                    <Pie data={stats.byCategory} dataKey="value" nameKey="name" innerRadius={55} outerRadius={95} paddingAngle={2} label={({ name }) => name}>
+                    <Pie data={stats.byCategory} dataKey="value" nameKey="name" innerRadius={narrow ? 42 : 55} outerRadius={narrow ? 75 : 95} paddingAngle={2} label={narrow ? false : ({ name }) => name}>
                       {stats.byCategory.map((c) => (
                         <Cell key={c.name} fill={c.fill} stroke="var(--background)" />
                       ))}
                     </Pie>
                     <Tooltip {...tooltipStyle} />
+                    {narrow && <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12 }} />}
                   </PieChart>
                 </ResponsiveContainer>
               ) : (

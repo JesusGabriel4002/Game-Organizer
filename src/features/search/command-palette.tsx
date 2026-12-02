@@ -1,7 +1,7 @@
 import { Command } from "cmdk";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { useQuery } from "@tanstack/react-query";
-import { BarChart3, Dices, KeyRound, Library, Loader2, PenLine, Search, Settings, Sparkles, Tags, Target } from "lucide-react";
+import { BarChart3, Dices, KeyRound, Library, Loader2, PenLine, Search, Settings, Sparkles, Tags, Target, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { igdb } from "@/lib/api";
@@ -31,7 +31,7 @@ function useDebounced<T>(value: T, ms: number) {
 }
 
 const itemClass =
-  "flex cursor-pointer items-center gap-3 rounded-md px-2 py-1.5 text-sm aria-selected:bg-accent-strong [&>svg]:size-4 [&>svg]:text-muted-foreground";
+  "flex cursor-pointer items-center gap-3 rounded-md px-2 py-1.5 text-sm max-md:min-h-11 max-md:py-2 max-md:text-[15px] aria-selected:bg-accent-strong [&>svg]:size-4 [&>svg]:text-muted-foreground";
 const groupClass =
   "[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:text-muted-foreground";
 
@@ -133,27 +133,30 @@ export function CommandPalette() {
     <DialogPrimitive.Root open={open} onOpenChange={setOpen}>
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/40" />
-        <DialogPrimitive.Content className="fixed left-1/2 top-[10vh] z-50 w-full max-w-2xl -translate-x-1/2 overflow-hidden rounded-xl border border-border bg-popover shadow-2xl focus:outline-none">
+        <DialogPrimitive.Content className="fixed left-1/2 top-[10vh] z-50 w-full max-w-2xl -translate-x-1/2 overflow-hidden rounded-xl border border-border bg-popover shadow-2xl focus:outline-none max-md:inset-0 max-md:max-w-none max-md:translate-x-0 max-md:rounded-none max-md:border-0 max-md:pb-[var(--safe-bottom)] max-md:pt-[var(--safe-top)]">
           <DialogPrimitive.Title className="sr-only">Buscar e adicionar jogos</DialogPrimitive.Title>
-          <Command shouldFilter={false} loop>
-            <div className="flex items-center gap-2 border-b border-border px-3">
-              <Search className="size-4 text-muted-foreground" />
+          <Command shouldFilter={false} loop className="max-md:flex max-md:h-full max-md:flex-col">
+            <div className="flex items-center gap-2 border-b border-border px-3 max-md:shrink-0 max-md:pr-1">
+              <Search className="size-4 shrink-0 text-muted-foreground" />
               <Command.Input
                 value={query}
                 onValueChange={setQuery}
                 placeholder="Buscar um jogo para adicionar..."
-                className="h-12 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground"
+                className="h-12 min-w-0 flex-1 max-md:h-15 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground"
               />
               {search.isFetching && <Loader2 className="size-4 animate-spin text-muted-foreground" />}
+              <DialogPrimitive.Close className="flex size-11 shrink-0 items-center justify-center rounded-lg text-muted-foreground md:hidden" aria-label="Fechar">
+                <X className="size-5" />
+              </DialogPrimitive.Close>
             </div>
 
-            <div className="flex items-center gap-1 border-b border-border px-3 py-1.5 text-xs text-muted-foreground">
-              Adicionar como:
+            <div className="flex items-center gap-1 border-b border-border px-3 py-1.5 text-xs text-muted-foreground max-md:shrink-0 max-md:overflow-x-auto max-md:py-2">
+              <span className="shrink-0">Adicionar como:</span>
               {STATUSES.map((s) => (
                 <button
                   key={s}
                   onClick={() => setStatus(s)}
-                  className={cn("rounded px-1 py-0.5", status === s ? "bg-accent-strong" : "opacity-60 hover:opacity-100")}
+                  className={cn("shrink-0 rounded px-1 py-0.5 max-md:px-1.5 max-md:py-2", status === s ? "bg-accent-strong" : "opacity-60 hover:opacity-100")}
                 >
                   <StatusTag status={s} />
                 </button>
@@ -179,7 +182,7 @@ export function CommandPalette() {
                   id="target-year"
                   value={targetYear ?? ""}
                   onChange={(e) => setTargetYear(e.target.value ? Number(e.target.value) : null)}
-                  className="h-7 w-44"
+                  className="h-7 w-44 max-md:h-10"
                 >
                   <option value="">Sem prazo</option>
                   {targetYearOptions().map((o) => (
@@ -191,7 +194,11 @@ export function CommandPalette() {
               </div>
             )}
 
-            <Command.List className="max-h-[55vh] overflow-y-auto p-1.5">
+            <Command.List
+              // Scrolling the results hides the phone keyboard, which would cover half of them.
+              onTouchMove={() => (document.activeElement as HTMLElement | null)?.blur()}
+              className="max-h-[55vh] overflow-y-auto p-1.5 max-md:max-h-none max-md:min-h-0 max-md:flex-1"
+            >
               {!q && popular.data && popular.data.length > 0 && (
                 <Command.Group heading="Jogos populares" className={groupClass}>
                   {popular.data.slice(0, 10).map(igdbItem)}

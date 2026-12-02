@@ -42,7 +42,7 @@ function CategoryRow({ category, count }: { category: Category; count: number })
   return (
     <div className="group flex items-center gap-2 border-b border-border py-1">
       <DropdownMenu>
-        <DropdownMenuTrigger className="rounded-md p-1.5 hover:bg-accent" title="Cor">
+        <DropdownMenuTrigger className="rounded-md p-1.5 hover:bg-accent max-md:p-3" title="Cor">
           <span className={cn("block size-3 rounded-full", TAG_COLORS[category.color].dot)} />
         </DropdownMenuTrigger>
         <DropdownMenuContent>
@@ -60,13 +60,13 @@ function CategoryRow({ category, count }: { category: Category; count: number })
         onCommit={(name) => name && update.mutate({ id: category.id, name })}
         className="max-w-sm font-medium"
       />
-      <span className="ml-auto text-sm text-muted-foreground">
+      <span className="ml-auto shrink-0 text-sm text-muted-foreground">
         {count} {count === 1 ? "jogo" : "jogos"}
       </span>
-      <Button size="icon" variant="destructive" className="opacity-0 group-hover:opacity-100" onClick={onDelete} title="Excluir">
+      <Button size="icon" variant="destructive" className="opacity-0 group-hover:opacity-100 max-md:opacity-100" onClick={onDelete} title="Excluir">
         <Trash2 />
       </Button>
-      <Link to={`/category/${category.id}`} className="rounded-md p-1 text-muted-foreground hover:bg-accent" title="Ver jogos">
+      <Link to={`/category/${category.id}`} className="rounded-md p-1 text-muted-foreground hover:bg-accent max-md:p-2.5" title="Ver jogos">
         <ChevronRight className="size-4" />
       </Link>
     </div>
@@ -174,7 +174,7 @@ export function CategoriesPage() {
         <div className="mb-6 flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
           Sugestões:
           {unusedSuggestions.map((s) => (
-            <button key={s} onClick={() => add(s)} className="rounded-md border border-dashed border-border px-2 py-0.5 hover:bg-accent">
+            <button key={s} onClick={() => add(s)} className="rounded-md border border-dashed border-border px-2 py-0.5 max-md:px-3 max-md:py-2 hover:bg-accent">
               + {s}
             </button>
           ))}

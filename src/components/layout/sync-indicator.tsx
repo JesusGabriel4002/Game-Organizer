@@ -71,14 +71,14 @@ export function SyncIndicator() {
       disabled={sync.status === "syncing" || sync.status === "offline"}
       title={details}
       className={cn(
-        "group mb-1 flex h-7 w-full items-center gap-2 rounded-md px-2 text-left text-xs text-muted-foreground hover:bg-accent disabled:hover:bg-transparent [&_svg]:size-3.5 [&_svg]:shrink-0",
+        "group mb-1 flex h-7 w-full items-center gap-2 rounded-md px-2 text-left text-xs text-muted-foreground hover:bg-accent disabled:hover:bg-transparent [&_svg]:size-3.5 [&_svg]:shrink-0 max-md:h-11 max-md:gap-3 max-md:px-3 max-md:text-sm max-md:[&_svg]:size-5",
         sync.status === "error" && "text-destructive",
       )}
     >
       {icon}
       <span className="flex-1 truncate">{label}</span>
       {sync.status !== "syncing" && sync.status !== "offline" && (
-        <RefreshCw className="opacity-0 group-hover:opacity-100" />
+        <RefreshCw className="opacity-0 group-hover:opacity-100 max-md:opacity-100" />
       )}
     </button>
   );

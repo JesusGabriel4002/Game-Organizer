@@ -10,6 +10,15 @@ export function isMobile() {
   return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 }
 
+export function isAndroid() {
+  return /Android/i.test(navigator.userAgent);
+}
+
+/** Room kept between a menu and the screen edges; on phones, clear of the system bars. */
+export function popupPadding() {
+  return isMobile() ? { top: 48, bottom: 32, left: 8, right: 8 } : 8;
+}
+
 export function nowIso() {
   return new Date().toISOString();
 }

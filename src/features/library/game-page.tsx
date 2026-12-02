@@ -10,6 +10,7 @@ import {
   ListChecks,
   Monitor,
   MoreHorizontal,
+  Pencil,
   Shapes,
   Star,
   Tags,
@@ -35,13 +36,14 @@ import { CompletionField } from "@/components/game/completion-field";
 import { ScoreBadge } from "@/components/game/score-badge";
 import { DateField, NumberField, RatingField, TextField } from "@/components/game/fields";
 import { CategoryPicker, StatusSelect, Tag } from "@/components/game/tags";
+import { useIsNarrow } from "@/lib/use-media";
 import { useLocalCover } from "@/lib/covers";
 import { NotesEditor } from "./notes-editor";
 import { PlaySessions } from "./play-sessions";
 
 function Property({ icon, label, children }: { icon: React.ReactNode; label: string; children: React.ReactNode }) {
   return (
-    <div className="flex min-h-8 items-center gap-2">
+    <div className="flex min-h-8 items-center gap-2 max-md:min-h-11">
       <div className="flex w-32 shrink-0 items-center gap-2 text-sm text-muted-foreground sm:w-36 [&_svg]:size-4">
         {icon}
         {label}
@@ -61,6 +63,9 @@ export function GamePage() {
   const deleteEntry = useDeleteEntry();
   const [coverOpen, setCoverOpen] = useState(false);
   const [coverDraft, setCoverDraft] = useState("");
+  const [nameOpen, setNameOpen] = useState(false);
+  const [nameDraft, setNameDraft] = useState("");
+  const narrow = useIsNarrow();
   const backdrop = useLocalCover(entry?.coverUrl ?? null);
 
   if (isLoading) return null;
@@ -90,12 +95,12 @@ export function GamePage() {
     <div>
       <div className="relative h-44 overflow-hidden bg-accent">
         {backdrop && <img src={backdrop} alt="" className="size-full scale-110 object-cover opacity-60 blur-2xl" />}
-        <div className="absolute left-4 top-3 flex gap-1">
+        <div className="absolute left-3 top-3 flex gap-1">
           <Button size="sm" variant="subtle" className="bg-background/70 backdrop-blur" onClick={() => navigate(-1)}>
             <ArrowLeft /> Voltar
           </Button>
         </div>
-        <div className="absolute right-4 top-3">
+        <div className="absolute right-3 top-3">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button size="icon" variant="subtle" className="bg-background/70 backdrop-blur">
@@ -103,6 +108,16 @@ export function GamePage() {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
+              {narrow && (
+                <DropdownMenuItem
+                  onSelect={() => {
+                    setNameDraft(entry.name);
+                    setNameOpen(true);
+                  }}
+                >
+                  <Pencil /> Renomear
+                </DropdownMenuItem>
+              )}
               <DropdownMenuItem
                 onSelect={() => {
                   setCoverDraft(entry.coverUrl ?? "");
@@ -118,6 +133,25 @@ export function GamePage() {
           </DropdownMenu>
         </div>
       </div>
+
+      <Dialog open={nameOpen} onOpenChange={setNameOpen}>
+        <DialogContent aria-describedby={undefined}>
+          <DialogTitle>Renomear jogo</DialogTitle>
+          <form
+            className="mt-4 flex gap-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (nameDraft.trim()) updateEntry({ entry, patch: { name: nameDraft.trim() } });
+              setNameOpen(false);
+            }}
+          >
+            <Input autoFocus value={nameDraft} onChange={(e) => setNameDraft(e.target.value)} aria-label="Nome do jogo" />
+            <Button type="submit" variant="default">
+              Salvar
+            </Button>
+          </form>
+        </DialogContent>
+      </Dialog>
 
       <Dialog open={coverOpen} onOpenChange={setCoverOpen}>
         <DialogContent>
@@ -142,19 +176,23 @@ export function GamePage() {
       </Dialog>
 
       <PageContainer className="pt-0">
-        <div className="-mt-24 flex flex-col gap-4 sm:flex-row sm:items-end sm:gap-6">
+        <div className="-mt-24 flex items-end gap-4 sm:gap-6">
           <div className="relative shrink-0">
-            <Cover url={entry.coverUrl} name={entry.name} className="h-44 w-32 rounded-lg border border-border shadow-xl sm:h-56 sm:w-40" />
+            <Cover url={entry.coverUrl} name={entry.name} className="h-44 w-33 rounded-lg border border-border shadow-xl sm:h-56 sm:w-40" />
             <ScoreBadge entry={entry} />
           </div>
-          <div className="min-w-0 pb-2">
+          <div className="min-w-0 flex-1 pb-2 max-md:pt-26">
+            {narrow ? (
+              <h1 className="text-xl font-bold leading-tight tracking-tight">{entry.name}</h1>
+            ) : (
             <TextField
               value={entry.name}
               onCommit={(name) => name && updateEntry({ entry, patch: { name } })}
               className="h-auto py-1 text-2xl font-bold tracking-tight sm:text-3xl"
             />
+            )}
             {entry.genres.length > 0 && (
-              <div className="mt-1.5 flex flex-wrap gap-1 px-1">
+              <div className="mt-1.5 flex flex-wrap gap-1 md:px-1">
                 {entry.genres.map((g) => (
                   <Tag key={g} color={g === "Indie" ? "purple" : "gray"}>
                     {g}
@@ -174,7 +212,7 @@ export function GamePage() {
               <Select
                 value={entry.targetYear ?? ""}
                 onChange={(e) => updateEntry({ entry, patch: { targetYear: e.target.value ? Number(e.target.value) : null } })}
-                className="h-7 max-w-44 border-transparent bg-transparent hover:bg-accent"
+                className="h-7 max-w-44 max-md:h-10 border-transparent bg-transparent hover:bg-accent"
               >
                 <option value="">Sem prazo</option>
                 {targetYearOptions(entry.targetYear).map((o) => (

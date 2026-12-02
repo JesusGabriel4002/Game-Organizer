@@ -196,7 +196,7 @@ export function CategoryPicker({
         onClick={(e) => e.stopPropagation()}
       >
         {value.length ? (
-          <CategoryTags ids={value} categories={categories} wrapAt={wrapAt} />
+          <CategoryTags ids={value} categories={categories} wrapAt={wrapAt} fit={wrapAt === undefined} />
         ) : (
           <span className="text-sm text-muted-foreground">{placeholder}</span>
         )}
@@ -210,14 +210,14 @@ export function CategoryPicker({
             if (e.key === "Enter" && !exact) create();
           }}
           placeholder="Buscar ou criar categoria..."
-          className="mb-1 h-8 w-full rounded-sm bg-accent px-2 text-sm outline-none"
+          className="mb-1 h-8 w-full max-md:h-10 rounded-sm bg-accent px-2 text-sm outline-none"
         />
         <div className="max-h-60 overflow-auto">
           {filtered.map((c) => (
             <button
               key={c.id}
               onClick={() => toggle(c.id)}
-              className="flex w-full items-center gap-2 rounded-sm px-2 py-1 text-left hover:bg-accent"
+              className="flex w-full items-center gap-2 rounded-sm px-2 py-1 text-left max-md:min-h-11 hover:bg-accent"
             >
               <Tag color={c.color}>{c.name}</Tag>
               {value.includes(c.id) && <Check className="ml-auto size-4 text-muted-foreground" />}
@@ -226,7 +226,7 @@ export function CategoryPicker({
           {query.trim() && !exact && (
             <button
               onClick={create}
-              className="flex w-full items-center gap-2 rounded-sm px-2 py-1 text-left text-sm hover:bg-accent"
+              className="flex w-full items-center gap-2 rounded-sm px-2 py-1 text-left text-sm max-md:min-h-11 hover:bg-accent"
             >
               <Plus className="size-4 text-muted-foreground" />
               Criar <Tag color="gray">{query.trim()}</Tag>

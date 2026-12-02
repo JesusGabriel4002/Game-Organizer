@@ -11,20 +11,7 @@ import {
   type Header,
   type SortingState,
 } from "@tanstack/react-table";
-import {
-  Award,
-  Clock,
-  Gamepad2,
-  Hash,
-  ListChecks,
-  Monitor,
-  Plus,
-  Shapes,
-  Star,
-  Tags,
-  Timer,
-  X,
-} from "lucide-react";
+import { Gamepad2, Plus, X } from "lucide-react";
 import { useMemo, useState, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { completionSortKey, statusDetail } from "@/lib/completion";
@@ -40,6 +27,7 @@ import { Cover } from "@/components/game/cover";
 import { NumberField, RatingField, TextField } from "@/components/game/fields";
 import { CATEGORY_TAGS_TWO_LINES, CategoryPicker, StatusSelect, Tag } from "@/components/game/tags";
 import { BulkBar } from "./bulk-bar";
+import { COLUMN_LABELS } from "./table-columns";
 
 const col = createColumnHelper<LibraryEntry>();
 
@@ -58,19 +46,6 @@ function heading(icon: ReactNode, label: string) {
     </>
   );
 }
-
-/** Optional columns, in the order they're offered by the "+" menu. */
-const COLUMN_LABELS: Record<string, { label: string; icon: ReactNode }> = {
-  status: { label: "Status", icon: <ListChecks /> },
-  categories: { label: "Categorias", icon: <Tags /> },
-  timeToBeat: { label: "Tempo", icon: <Timer /> },
-  genres: { label: "Gênero", icon: <Shapes /> },
-  score: { label: "Nota da crítica", icon: <Award /> },
-  rating: { label: "Minha nota", icon: <Star /> },
-  hours: { label: "Horas jogadas", icon: <Clock /> },
-  platform: { label: "Plataforma", icon: <Monitor /> },
-  releaseYear: { label: "Lançamento", icon: <Hash /> },
-};
 
 function SortableHeader({ header, onRemove }: { header: Header<LibraryEntry, unknown>; onRemove?: () => void }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
