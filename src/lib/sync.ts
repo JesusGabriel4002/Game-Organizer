@@ -195,6 +195,11 @@ async function applyRemoteRows(table: SyncTable, rows: Record<string, unknown>[]
           "UPDATE user_game_categories SET user_game_id = $1, updated_at = $2 WHERE user_game_id = $3",
           [local.id, nowIso(), dup.id],
         );
+        await db.execute("UPDATE play_sessions SET user_game_id = $1, updated_at = $2 WHERE user_game_id = $3", [
+          local.id,
+          nowIso(),
+          dup.id,
+        ]);
         await db.execute("UPDATE goals SET user_game_id = $1, updated_at = $2 WHERE user_game_id = $3", [
           local.id,
           nowIso(),

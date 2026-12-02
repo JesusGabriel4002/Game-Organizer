@@ -1,3 +1,4 @@
+import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 import { afterLogin, signIn, signUp, type AuthUser } from "@/lib/account";
 import { isSupabaseConfigured } from "@/lib/supabase";
@@ -23,6 +24,7 @@ export function AuthDialog({
   const [mode, setMode] = useState<Mode>("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
 
   if (!isSupabaseConfigured()) return null;
@@ -88,15 +90,29 @@ export function AuthDialog({
           </div>
           <div className="grid gap-1">
             <Label htmlFor="auth-password">Senha</Label>
+            <div className="relative">
             <Input
               id="auth-password"
-              type="password"
+              type={showPassword ? "text" : "password"}
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              className="pr-9"
               autoComplete={mode === "signin" ? "current-password" : "new-password"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               minLength={8}
               required
             />
+            <button
+              type="button"
+              onClick={() => setShowPassword((v) => !v)}
+              aria-label={showPassword ? "Esconder senha" : "Mostrar senha"}
+              className="absolute inset-y-0 right-0 flex w-9 items-center justify-center text-muted-foreground hover:text-foreground"
+            >
+              {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+            </button>
+            </div>
           </div>
           <div className="flex items-center justify-between gap-2 pt-1">
             <button

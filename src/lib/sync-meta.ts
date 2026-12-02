@@ -25,43 +25,43 @@ export async function outboxCount(): Promise<number> {
   return rows[0]?.n ?? 0;
 }
 
-/** Queue every local row for the first upload after login. */
+/** Queue every local row for the first upload after login. `WHERE true` keeps SQLite from reading ON CONFLICT as a join. */
 export async function enqueueAllLocalRows() {
   const db = await getDb();
   const now = new Date().toISOString();
   await db.execute(
     `INSERT INTO sync_outbox (tbl, pk, queued_at)
-     SELECT 'games', id, $1 FROM games
+     SELECT 'games', id, $1 FROM games WHERE true
      ON CONFLICT (tbl, pk) DO UPDATE SET queued_at = excluded.queued_at`,
     [now],
   );
   await db.execute(
     `INSERT INTO sync_outbox (tbl, pk, queued_at)
-     SELECT 'categories', id, $1 FROM categories
+     SELECT 'categories', id, $1 FROM categories WHERE true
      ON CONFLICT (tbl, pk) DO UPDATE SET queued_at = excluded.queued_at`,
     [now],
   );
   await db.execute(
     `INSERT INTO sync_outbox (tbl, pk, queued_at)
-     SELECT 'user_games', id, $1 FROM user_games
+     SELECT 'user_games', id, $1 FROM user_games WHERE true
      ON CONFLICT (tbl, pk) DO UPDATE SET queued_at = excluded.queued_at`,
     [now],
   );
   await db.execute(
     `INSERT INTO sync_outbox (tbl, pk, queued_at)
-     SELECT 'user_game_categories', user_game_id || '|' || category_id, $1 FROM user_game_categories
+     SELECT 'user_game_categories', user_game_id || '|' || category_id, $1 FROM user_game_categories WHERE true
      ON CONFLICT (tbl, pk) DO UPDATE SET queued_at = excluded.queued_at`,
     [now],
   );
   await db.execute(
     `INSERT INTO sync_outbox (tbl, pk, queued_at)
-     SELECT 'goals', id, $1 FROM goals
+     SELECT 'goals', id, $1 FROM goals WHERE true
      ON CONFLICT (tbl, pk) DO UPDATE SET queued_at = excluded.queued_at`,
     [now],
   );
   await db.execute(
     `INSERT INTO sync_outbox (tbl, pk, queued_at)
-     SELECT 'play_sessions', id, $1 FROM play_sessions
+     SELECT 'play_sessions', id, $1 FROM play_sessions WHERE true
      ON CONFLICT (tbl, pk) DO UPDATE SET queued_at = excluded.queued_at`,
     [now],
   );

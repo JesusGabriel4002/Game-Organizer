@@ -44,7 +44,9 @@ function authErrorMessage(error: { message?: string; code?: string; status?: num
   if (raw.includes("failed to fetch") || raw.includes("network")) {
     return "Sem conexão com o servidor. Verifique a internet.";
   }
-  if (kind === "signin") return "E-mail ou senha incorretos.";
+  // Never blame the password for an error we don't recognize.
+  const detail = [error.message?.trim(), error.code].filter(Boolean).join(" · ");
+  if (kind === "signin") return `Não foi possível entrar${detail ? `: ${detail}` : ". Tente de novo."}`;
   return error.message?.trim() || "Não foi possível criar a conta. Tente de novo.";
 }
 
@@ -80,13 +82,14 @@ export async function clearLocalLibrary() {
   await setApplying(true);
   try {
     await db.execute("DELETE FROM sync_outbox");
+    await db.execute("DELETE FROM play_sessions");
     await db.execute("DELETE FROM user_game_categories");
     await db.execute("DELETE FROM goals");
     await db.execute("DELETE FROM user_games");
     await db.execute("DELETE FROM categories");
     await db.execute("DELETE FROM games");
     await setSyncMeta("user_id", "");
-    for (const t of ["games", "categories", "user_games", "user_game_categories", "goals"]) {
+    for (const t of ["games", "categories", "user_games", "user_game_categories", "goals", "play_sessions"]) {
       await setSyncMeta(`cursor_${t}`, "1970-01-01T00:00:00.000Z");
     }
   } finally {
