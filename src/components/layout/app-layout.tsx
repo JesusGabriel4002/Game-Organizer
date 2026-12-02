@@ -16,6 +16,7 @@ import { useScrollRestore } from "@/lib/use-scroll-restore";
 import { BottomNav } from "./bottom-nav";
 import { Sidebar } from "./sidebar";
 import { Toaster } from "./toaster";
+import { UpdateBanner } from "./update-banner";
 import { CommandPalette } from "@/features/search/command-palette";
 
 function useThemeClass() {
@@ -112,6 +113,7 @@ export function AppLayout() {
           </button>
           </div>
         </header>
+        <UpdateBanner />
         <main ref={mainRef} className="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
           <Outlet />
         </main>

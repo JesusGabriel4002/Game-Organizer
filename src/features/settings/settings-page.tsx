@@ -7,8 +7,9 @@ import { covers, files, igdb } from "@/lib/api";
 import { useResetCoverCache } from "@/lib/covers";
 import { exportBackup, getSetting, importBackup, setSetting, type Backup } from "@/lib/db";
 import { useUi, type Theme } from "@/lib/store";
+import { openLatestRelease, useMobileUpdate } from "@/lib/mobile-update";
 import { toast } from "@/lib/toast";
-import { errorMessage } from "@/lib/utils";
+import { errorMessage, isMobile } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Label, Select } from "@/components/ui/input";
 import { PageContainer, PageHeader } from "@/components/layout/page";
@@ -123,6 +124,7 @@ function CoverCacheButton() {
 export function SettingsPage() {
   const { theme, setTheme } = useUi();
   const dataDir = useQuery({ queryKey: ["app-config-dir"], queryFn: appConfigDir });
+  const update = useMobileUpdate();
   const version = useQuery({ queryKey: ["app-version"], queryFn: getVersion });
 
   return (
@@ -173,6 +175,11 @@ export function SettingsPage() {
 
       <Section title="Aplicativo">
         <p className="text-sm text-muted-foreground">Versão {version.data ?? "…"}</p>
+        {isMobile() && (
+          <Button variant={update ? "default" : "outline"} className="mt-3" onClick={() => void openLatestRelease()}>
+            <Download /> {update ? `Baixar a versão ${update}` : "Ver a versão mais recente"}
+          </Button>
+        )}
       </Section>
     </PageContainer>
   );

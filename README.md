@@ -115,7 +115,7 @@ O mesmo código gera um APK para Android (arm64, que cobre praticamente todos os
 
 **Instalar:** baixe o `Game.Organizer_X.Y.Z_android-arm64.apk` da [página de Releases](https://github.com/JesusGabriel4002/Game-Organizer/releases/latest) no celular e abra. O Android pede para permitir instalar apps "de fontes desconhecidas" para o navegador ou o gerenciador de arquivos. Entre com a mesma conta do PC para ter a mesma biblioteca.
 
-No celular não há atualização automática: para atualizar, baixe e instale o APK da versão nova.
+No celular não há atualização automática: quando sai uma versão nova, o app mostra um aviso com um botão que abre a página da release mais recente. Baixe e instale o APK de lá.
 
 **Assinatura (recomendado):** sem uma chave própria, a CI gera um APK de *debug* com uma chave descartável, e cada versão nova exige desinstalar a anterior, o que apaga os dados locais. Para que as versões novas instalem por cima, crie uma chave uma única vez (precisa do Java/JDK instalado) e cadastre-a no GitHub:
 
