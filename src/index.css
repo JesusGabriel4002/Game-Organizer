@@ -19,6 +19,7 @@
   --destructive: #e03e3e;
   --ring: rgba(35, 131, 226, 0.5);
   --radius: 6px;
+  color-scheme: light;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
@@ -43,6 +44,15 @@
   --primary-foreground: #ffffff;
   --destructive: #ff5c5c;
   --ring: rgba(35, 131, 226, 0.6);
+  color-scheme: dark;
+}
+
+/* The open list of a <select> is drawn by the system: give its options the theme colors, or the dark theme's
+   light text ends up on a white list. */
+select option,
+select optgroup {
+  background-color: var(--popover);
+  color: var(--foreground);
 }
 
 @theme inline {
