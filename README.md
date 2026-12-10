@@ -1,8 +1,12 @@
-# Game Organizer
+<p align="center"><img src="docs/assets/banner.png" alt="Game Organizer: seus jogos, metas e zerados, no PC e no celular" width="100%"></p>
 
 Aplicativo desktop (Windows) com visual estilo Notion para organizar seus jogos: o que está **jogando**, o que está **pra zerar** e o que já foi **zerado**, com categorias livres (Indies, Co-op, Favoritos...) e **metas** com prazo.
 
 Tudo fica salvo localmente num banco SQLite. Nenhum dado ou chave vai para a nuvem ou para o repositório.
+
+<p align="center"><img src="docs/assets/hld-light.png" alt="Visão geral: o app Tauri no Windows e no Android guarda tudo num SQLite local, busca jogos no IGDB por um Worker e sincroniza opcionalmente com o Supabase" width="720"></p>
+
+Mapas detalhados e um por fluxo em [ARCHITECTURE.md](ARCHITECTURE.md).
 
 Licença [MIT](LICENSE) · [Code signing policy](#code-signing-policy) · [Privacidade](#privacidade)
 
